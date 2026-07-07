@@ -1,0 +1,16 @@
+# 白名单模式:默认所有文件不进Git 只公开手撕代码
+# 规则解读:
+#   /*                     根目录下全部忽略
+#   !/.gitignore           但本文件要提交(规则本身要同步)
+#   !/leetcode/            放行leetcode目录入口
+#   /leetcode/**           leetcode下内容默认仍全忽略
+#   !/leetcode/**/         放行各级子目录(不放行目录 文件就进不来)
+#   !/leetcode/**/*手撕*.py 只放行文件名带"手撕"的py
+# 以后想多公开什么 就照最后一行加一条 !规则 例如:
+#   !/leetcode/**/*笔记*.md
+/*
+!/.gitignore
+!/leetcode/
+/leetcode/**
+!/leetcode/**/
+!/leetcode/**/*手撕*.py
